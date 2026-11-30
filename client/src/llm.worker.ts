@@ -30,13 +30,17 @@ self.addEventListener('message', async (event: MessageEvent) => {
         // Execute text generation
         await generator(text, {
             max_new_tokens: 128,
+            do_sample: true,
+            temperature: 0.7,
+            top_p: 0.9,
+            repetition_penalty: 1.2,
+            no_repeat_ngram_size: 3,
             streamer: streamer,
-            // Temperature: 0.7, // Adjust creativity balance
         });
 
         self.postMessage({ status: 'done' });
 
     } catch (error: any) {
-        self.postMessage({ type: 'error', error: error.message });        
+        self.postMessage({ status: 'error', message: error.message });
     }
 });
