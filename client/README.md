@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+Tickethub - Plataforma de Coordinación y Venta de Boletos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una aplicación web moderna diseñada para la coordinación de eventos y la venta de boletos en línea para los usuarios.
 
-Currently, two official plugins are available:
+Tecnologías Utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Este proyecto fue desarrollado utilizando el siguiente stack tecnológico:
 
-## React Compiler
+*   **React** (Biblioteca para la interfaz de usuario)
+*   **TypeScript** (Tipado estático para JavaScript)
+*   **Vite** (Herramienta de empaquetado ultra rápida)
+*   **React Router** (Gestión de rutas y navegación entre páginas)
+*   **Tailwind CSS** (Estilos y diseño responsivo)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requisitos Previos
 
-## Expanding the ESLint configuration
+Antes de comenzar, asegúrate de tener instalado:
+*   [Node.js](https://nodejs.org) (Versión v18 o superior recomendada)
+*   Un gestor de paquetes como `npm` o `yarn`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Instalación y Configuración
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Sigue estos pasos para ejecutar el proyecto de forma local en tu computadora:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2. **Navegar a la carpeta del proyecto:**
+   ```bash
+   cd nombre-de-tu-proyecto
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+3. **Instalar las dependencias:**
+   ```bash
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+4. **Iniciar el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Características Principales
+
+*   Visualización y filtrado de eventos disponibles.
+*   Proceso interactivo para la compra y reserva de boletos.
+*   Navegación fluida entre secciones gracias a React Router.
+*   Diseño totalmente adaptables a dispositivos móviles con Tailwind CSS.
