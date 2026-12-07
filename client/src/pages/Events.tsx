@@ -6,21 +6,30 @@ const Carousel: React.FC = () => {
   // Set the events (objects)
   const [events, setEvents] = useState<Event[]>([]);
 
-  useEffect(() => {
-    // files in the public folder are served relative to the root URL
+ 
+useEffect(() => {
+  fetch("http://localhost:3000/events")
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error("Error al consultar los eventos");
+      }
 
-    fetch("/events.json")
-      .then((res) => res.json())
-      .then((data: any[]) => {
-        const mapped = data.map((item) => ({
-          ...item,
-          sellingDate: new Date(item.sellingDate), // Convert to JS Date Object
-          startHour: new Date(item.startHour),
-        }));
-        setEvents(mapped);
-      })
-      .catch((err) => console.error("Error loading JSON: ", err));
-  }, []);
+      return res.json();
+    })
+    .then((data: any[]) => {
+      const mapped = data.map((item) => ({
+        ...item,
+        sellingDate: new Date(item.sellingDate),
+        startHour: new Date(item.startHour),
+      }));
+
+      setEvents(mapped);
+    })
+    .catch((err) =>
+      console.error("Error loading events from API:", err),
+    );
+}, []);
+
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);

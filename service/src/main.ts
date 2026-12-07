@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -20,11 +20,11 @@ async function bootstrap() {
 
   // Documentación OpenAPI / Swagger
   const config = new DocumentBuilder()
-    .setTitle('PascuaBank API')
-    .setDescription('Especificación REST para operaciones de cuentas y transacciones bancarias')
-    .setVersion('1.0')
-    .addTag('Cuentas Bancarias')
-    .build();
+  .setTitle('TicketHub API')
+  .setDescription('API REST para la gestión de eventos, usuarios, boletas y compras de TicketHub.')
+  .setVersion('1.0')
+  .addTag('TicketHub')
+  .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);

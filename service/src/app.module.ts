@@ -1,13 +1,8 @@
+
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { PrismaModule } from './prisma/prisma.module';
-import { AccountsModule } from './accounts/accounts.module';
+import { EventsModule } from './events/events.module.js';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true }), // Carga automáticamente el archivo .env
-    PrismaModule,
-    AccountsModule,
-  ],
+  imports: [EventsModule],
 })
-export class AppModule {} 
+export class AppModule {}
